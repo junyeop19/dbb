@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="info">
+    <Appenders>
+        <!-- 콘솔 로그 -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <!-- 콘솔 로그 출력 형식 지정 -->
+            <PatternLayout pattern="[%d{HH:mm:ss}] [%-5level] %logger{36} - %msg%n"/>
+        </Console>
+
+        <!-- 롤링 파일 로그 -->
+        <!-- 현재 로그가 저장될 파일 -->
+        <RollingFile name="RollingFile"
+                     fileName="logs/app-log.log" 
+                     filePattern="logs/archive/app-log-%d{yyyy-MM-dd}-%i.log.gz"> <!-- 이전 파일 백업 규칙 -->
+
+            <PatternLayout pattern="[%d{yyyy-MM-dd HH:mm:ss}] [%-5level] %logger{36} - %msg%n"/>
+
+            <!-- 로그 파일이 분할되는 기준(정책) -->
+            <Policies>
+                <!-- 시간 기준: 매일 롤링 -->
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <!-- 로그 크기가 10MB 넘으면 파일 분할 -->
+                <SizeBasedTriggeringPolicy size="10MB"/>
+            </Policies>
+
+            <!-- 롤링 파일 최대 보관 개수-->
+            <DefaultRolloverStrategy max="30"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- log level -->
+        <Logger name="com.pcwk" level="debug" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="RollingFile"/>
+        </Logger>
+        <!-- JDBC 로그 -->
+        <Logger name="java.sql" level="debug" additivity="false">
+            <AppenderRef ref="Console"/>
+        </Logger>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="RollingFile"/>
+        </Root>
+    </Loggers>
+</Configuration>
