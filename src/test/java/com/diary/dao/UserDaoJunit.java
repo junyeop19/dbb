@@ -61,12 +61,14 @@ public class UserDaoJunit {
         log.debug("user02: " + user02.toString());
         log.debug(dao);
     }
+    @Ignore
     @After
     public void tearDown() {
         debug("┌──────────────────────────┐");
         debug("│─tearDown─────────────────│");
         debug("└──────────────────────────┘");
     }
+
 
 
     @Test
