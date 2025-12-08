@@ -1,45 +1,40 @@
 package com.diary.vo;
 
-import java.sql.Timestamp;
-
 public class UserVO {
 
 	private int sidId;
-	private String usersName;
-	private String usersId;
-	private String usersPw;
-	private String usersTEL;
-	private String usersEmail;
+	private String userName;
+	private String userId;
+	private String userPw;
+	private String userTel;
+	private String userEmail;
 	private String nickName;
-	private Timestamp regId;
 	private String adminChk;
 
 	public UserVO() {
     }
 
 	// sidId 없이 생성 (자동 증가)
-	public UserVO(String usersName, String usersId, String usersPw, String usersTEL, String usersEmail,
-			String nickName, Timestamp regId, String adminChk) {
-		this.usersName = usersName;
-		this.usersId = usersId;
-		this.usersPw = usersPw;
-		this.usersTEL = usersTEL;
-		this.usersEmail = usersEmail;
+	public UserVO(String userName, String userId, String userPw, String userTel, String userEmail,
+		String nickName, String adminChk) {
+		this.userName = userName;
+		this.userId = userId;
+		this.userPw = userPw;
+		this.userTel = userTel;
+		this.userEmail = userEmail;
 		this.nickName = nickName;
-		this.regId = regId;
 		this.adminChk = adminChk;
 	}
 
-	public UserVO(int sidId, String usersName, String usersId, String usersPw, String usersTEL, String usersEmail,
-			String nickName, Timestamp regId,  String adminChk) {
+	public UserVO(int sidId, String userName, String userId, String userPw, String userTel, String userEmail,
+			String nickName, String adminChk) {
 		this.sidId = sidId;
-		this.usersName = usersName;
-		this.usersId = usersId;
-		this.usersPw = usersPw;
-		this.usersTEL = usersTEL;
-		this.usersEmail = usersEmail;
+		this.userName = userName;
+		this.userId = userId;
+		this.userPw = userPw;
+		this.userTel = userTel;
+		this.userEmail = userEmail;
 		this.nickName = nickName;
-		this.regId = regId;
 		this.adminChk = adminChk;
 	}
 
@@ -52,44 +47,44 @@ public class UserVO {
 		this.sidId = sidId;
 	}
 
-	public String getUsersName() {
-		return this.usersName;
+	public String getUserName() {
+		return this.userName;
 	}
 
-	public void setUsersName(String usersName) {
-		this.usersName = usersName;
+	public void setUserName(String userName) {
+		this.userName = userName;
 	}
 
-	public String getUsersId() {
-		return this.usersId;
+	public String getUserId() {
+		return this.userId;
 	}
 
-	public void setUsersId(String usersId) {
-		this.usersId = usersId;
+	public void setUserId(String userId) {
+		this.userId = userId;
 	}
 
-	public String getUsersPw() {
-		return this.usersPw;
+	public String getUserPw() {
+		return this.userPw;
 	}
 
-	public void setUsersPw(String usersPw) {
-		this.usersPw = usersPw;
+	public void setUserPw(String userPw) {
+		this.userPw = userPw;
 	}
 
-	public String getUsersTEL() {
-		return this.usersTEL;
+	public String getUserTel() {
+		return this.userTel;
 	}
 
-	public void setUsersTEL(String usersTEL) {
-		this.usersTEL = usersTEL;
+	public void setUserTel(String userTel) {
+		this.userTel = userTel;
 	}
 
-	public String getUsersEmail() {
-		return this.usersEmail;
+	public String getUserEmail() {
+		return this.userEmail;
 	}
 
-	public void setUsersEmail(String usersEmail) {
-		this.usersEmail = usersEmail;
+	public void setUserEmail(String userEmail) {
+		this.userEmail = userEmail;
 	}
 
 	public String getNickName() {
@@ -98,14 +93,6 @@ public class UserVO {
 
 	public void setNickName(String nickName) {
 		this.nickName = nickName;
-	}
-
-	public Timestamp getRegId() {
-		return this.regId;
-	}
-
-	public void setRegId(Timestamp regId) {
-		this.regId = regId;
 	}
 
 	public String getAdminChk() {

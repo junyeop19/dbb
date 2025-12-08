@@ -33,13 +33,12 @@ public class UserDao {
             UserVO resultVO = new UserVO();
 
             resultVO.setSidId(rs.getInt("sid_id"));
-            resultVO.setUsersName(rs.getString("users_name"));
-            resultVO.setUsersId(rs.getString("users_id"));
-            resultVO.setUsersPw(rs.getString("users_pw"));
-            resultVO.setUsersTEL(rs.getString("users_tel"));
-            resultVO.setUsersEmail(rs.getString("users_email"));
+            resultVO.setUserName(rs.getString("user_name"));
+            resultVO.setUserId(rs.getString("user_id"));
+            resultVO.setUserPw(rs.getString("user_pw"));
+            resultVO.setUserTel(rs.getString("user_tel"));
+            resultVO.setUserEmail(rs.getString("user_email"));
             resultVO.setNickName(rs.getString("nickname"));
-            resultVO.setRegId(rs.getTimestamp("reg_id"));
             resultVO.setAdminChk(rs.getString("admin_chk"));
 
             return resultVO;
@@ -66,29 +65,27 @@ public class UserDao {
         StringBuilder sb = new StringBuilder(300);
         sb.append(" INSERT INTO users (                     \n");
         sb.append("     sid_id,                             \n");
-        sb.append("     users_name,                         \n");
-        sb.append("     users_id,                           \n");
-        sb.append("     users_pw,                           \n");
-        sb.append("     users_tel,                          \n");
-        sb.append("     users_email,                        \n");
+        sb.append("     user_name,                          \n");
+        sb.append("     user_id,                            \n");
+        sb.append("     user_pw,                            \n");
+        sb.append("     user_tel,                           \n");
+        sb.append("     user_email,                         \n");
         sb.append("     nickname,                           \n");
-        sb.append("     reg_id,                             \n");
         sb.append("     admin_chk                           \n");
         sb.append(" ) VALUES (                              \n");
-        sb.append("     users_seq.NEXTVAL, ?, ?, ?, ?, ?, ?, ?, ?  \n");
+        sb.append("     users_seq.NEXTVAL, ?, ?, ?, ?, ?, ?, ?  \n");
         sb.append(" )                                       \n");
 
         log.debug("sql : " + sb.toString());
         log.debug("parameters: " + param.toString());
 
         Object[] args = {
-                         param.getUsersName(),
-                         param.getUsersId(),
-                         param.getUsersPw(),
-                         param.getUsersTEL(),
-                         param.getUsersEmail(),
+                         param.getUserName(),
+                         param.getUserId(),
+                         param.getUserPw(),
+                         param.getUserTel(),
+                         param.getUserEmail(),
                          param.getNickName(),
-                         param.getRegId(),
                          param.getAdminChk()};
 
         flag = jdbcTemplate.update(sb.toString(), args);

@@ -1,21 +1,20 @@
 package com.diary.dao;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.sql.SQLException;
-import java.sql.Timestamp;
-import java.util.List;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import com.diary.vo.UserVO;
 
@@ -23,15 +22,13 @@ import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @ContextConfiguration(locations = {"classpath:/applicationContext.xml"})
 public class UserDaoJunit {
     final Logger log = LogManager.getFormatterLogger(getClass());
     
     @Autowired
     ApplicationContext context;
-
-    private UserDao userDao;
 
     UserDao dao;
     UserVO user01, user02;
@@ -40,7 +37,7 @@ public class UserDaoJunit {
         log.debug(message);
     }
 
-    @Before
+    @BeforeEach
     public void setUp() {
         // Initialize UserDao with a mock or real DataSource
         debug("┌──────────────────────────┐");
@@ -49,20 +46,16 @@ public class UserDaoJunit {
         dao = context.getBean("userDao", UserDao.class);
 
         user01 = new UserVO("John Doe", "johndoe", "password123", "123-456-7890", 
-                            "johndoe@example.com", "Johnny", 
-                            new Timestamp(System.currentTimeMillis()), 
-                            "Y");
+                            "johndoe@example.com", "Johnny", "Y");
         user02 = new UserVO("John Doe", "johndoe2", "password123", "123-456-7890", 
-                            "johndoe@example.com", "Johnny", 
-                            new Timestamp(System.currentTimeMillis()), 
-                            "Y");
+                            "johndoe@example.com", "Johnny", "Y");
 
         log.debug("user01: " + user01.toString());
         log.debug("user02: " + user02.toString());
         log.debug(dao);
     }
-    @Ignore
-    @After
+    @Disabled
+    @AfterEach
     public void tearDown() {
         debug("┌──────────────────────────┐");
         debug("│─tearDown─────────────────│");
@@ -84,5 +77,5 @@ public class UserDaoJunit {
         result = dao.addUser(user02);
         assertEquals(1, result);
     }
-    
+       
 }
