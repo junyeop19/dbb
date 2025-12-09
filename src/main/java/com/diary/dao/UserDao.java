@@ -93,6 +93,44 @@ public class UserDao {
         return flag;
     }
 
+    public int getCount() {
+        StringBuilder sb = new StringBuilder(100);
+        sb.append(" SELECT COUNT(*) FROM users    \n");
+
+        log.debug("sql:\n" + sb.toString());
+
+        int count = jdbcTemplate.queryForObject(sb.toString(), Integer.class);
+
+        log.debug("count:" + count);
+
+        return count;
+    }
+    public UserVO doSelectOne(String userId) {
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" SELECT                                 \n");
+        sb.append("     sid_id,                            \n");
+        sb.append("     user_name,                         \n");
+        sb.append("     user_id,                           \n");
+        sb.append("     user_pw,                           \n");
+        sb.append("     user_tel,                          \n");
+        sb.append("     user_email,                        \n");
+        sb.append("     nickname,                          \n");
+        sb.append("     admin_chk                          \n");
+        sb.append(" FROM users                             \n");
+        sb.append(" WHERE user_id = ?                      \n");
+
+        log.debug("sql:\n" + sb.toString());
+        log.debug("userId:" + userId);
+
+        Object[] args = {userId};
+
+        UserVO outVO = jdbcTemplate.queryForObject(sb.toString(), args, userMapper);
+
+        log.debug("outVO:" + outVO.toString());
+
+        return outVO;
+    }
+        
 
     
 }

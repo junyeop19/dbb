@@ -1,10 +1,11 @@
 package com.diary.dao;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.sql.SQLException;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
@@ -14,12 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import com.diary.vo.UserVO;
-
-import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.LogManager;
 
 
 @ExtendWith(SpringExtension.class)
@@ -76,6 +73,14 @@ public class UserDaoJunit {
 
         result = dao.addUser(user02);
         assertEquals(1, result);
+
+        int count = dao.getCount();
+        assertEquals(2, count);
+
+        UserVO selectedUser = dao.doSelectOne(user01.getUserId());
+        assertEquals(user01.getUserName(), selectedUser.getUserName());
+        assertEquals(user01.getUserId(), selectedUser.getUserId());
+
     }
        
 }

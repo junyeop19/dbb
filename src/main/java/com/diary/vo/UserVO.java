@@ -103,6 +103,20 @@ public class UserVO {
 		this.adminChk = adminChk;
 	}
 
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("UserVO [sidId=").append(sidId)
+		  .append(", userName=").append(userName)
+		  .append(", userId=").append(userId)
+		  .append(", userPw=").append(userPw)
+		  .append(", userTel=").append(userTel)
+		  .append(", userEmail=").append(userEmail)
+		  .append(", nickName=").append(nickName)
+		  .append(", adminChk=").append(adminChk)
+		  .append("]");
+		return sb.toString();
+	}
+
 
 
 
