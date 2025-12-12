@@ -32,9 +32,8 @@ public class UserDao {
         public UserVO mapRow(ResultSet rs, int rowNum) throws SQLException {
             UserVO resultVO = new UserVO();
 
-            resultVO.setSidId(rs.getInt("sid_id"));
-            resultVO.setUserName(rs.getString("user_name"));
             resultVO.setUserId(rs.getString("user_id"));
+            resultVO.setUserName(rs.getString("user_name"));
             resultVO.setUserPw(rs.getString("user_pw"));
             resultVO.setUserTel(rs.getString("user_tel"));
             resultVO.setUserEmail(rs.getString("user_email"));
@@ -64,24 +63,26 @@ public class UserDao {
 
         StringBuilder sb = new StringBuilder(300);
         sb.append(" INSERT INTO users (                     \n");
-        sb.append("     sid_id,                             \n");
-        sb.append("     user_name,                          \n");
         sb.append("     user_id,                            \n");
+        sb.append("     user_name,                          \n");
         sb.append("     user_pw,                            \n");
         sb.append("     user_tel,                           \n");
         sb.append("     user_email,                         \n");
         sb.append("     nickname,                           \n");
-        sb.append("     admin_chk                           \n");
+        sb.append("     admin_chk,                          \n");
+        sb.append("     last_rec_time,                      \n");
+        sb.append("     last_report_time                    \n");
         sb.append(" ) VALUES (                              \n");
-        sb.append("     users_seq.NEXTVAL, ?, ?, ?, ?, ?, ?, ?  \n");
+        sb.append("     ?, ?, ?, ?, ?, ?, ?,                \n");
+        sb.append("     SYSTIMESTAMP, SYSTIMESTAMP          \n");
         sb.append(" )                                       \n");
 
         log.debug("sql : " + sb.toString());
         log.debug("parameters: " + param.toString());
 
         Object[] args = {
-                         param.getUserName(),
                          param.getUserId(),
+                         param.getUserName(),
                          param.getUserPw(),
                          param.getUserTel(),
                          param.getUserEmail(),
@@ -108,9 +109,8 @@ public class UserDao {
     public UserVO doSelectOne(String userId) {
         StringBuilder sb = new StringBuilder(200);
         sb.append(" SELECT                                 \n");
-        sb.append("     sid_id,                            \n");
-        sb.append("     user_name,                         \n");
         sb.append("     user_id,                           \n");
+        sb.append("     user_name,                         \n");
         sb.append("     user_pw,                           \n");
         sb.append("     user_tel,                          \n");
         sb.append("     user_email,                        \n");

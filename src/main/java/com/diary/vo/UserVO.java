@@ -2,9 +2,8 @@ package com.diary.vo;
 
 public class UserVO {
 
-	private int sidId;
-	private String userName;
 	private String userId;
+	private String userName;
 	private String userPw;
 	private String userTel;
 	private String userEmail;
@@ -14,37 +13,15 @@ public class UserVO {
 	public UserVO() {
     }
 
-	// sidId 없이 생성 (자동 증가)
-	public UserVO(String userName, String userId, String userPw, String userTel, String userEmail,
+	public UserVO(String userId, String userName, String userPw, String userTel, String userEmail,
 		String nickName, String adminChk) {
-		this.userName = userName;
 		this.userId = userId;
+		this.userName = userName;
 		this.userPw = userPw;
 		this.userTel = userTel;
 		this.userEmail = userEmail;
 		this.nickName = nickName;
 		this.adminChk = adminChk;
-	}
-
-	public UserVO(int sidId, String userName, String userId, String userPw, String userTel, String userEmail,
-			String nickName, String adminChk) {
-		this.sidId = sidId;
-		this.userName = userName;
-		this.userId = userId;
-		this.userPw = userPw;
-		this.userTel = userTel;
-		this.userEmail = userEmail;
-		this.nickName = nickName;
-		this.adminChk = adminChk;
-	}
-
-
-	public int getSidId() {
-		return this.sidId;
-	}
-
-	public void setSidId(int sidId) {
-		this.sidId = sidId;
 	}
 
 	public String getUserName() {
@@ -105,15 +82,15 @@ public class UserVO {
 
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
-		sb.append("UserVO [sidId=").append(sidId)
-		  .append(", userName=").append(userName)
-		  .append(", userId=").append(userId)
-		  .append(", userPw=").append(userPw)
-		  .append(", userTel=").append(userTel)
-		  .append(", userEmail=").append(userEmail)
-		  .append(", nickName=").append(nickName)
-		  .append(", adminChk=").append(adminChk)
-		  .append("]");
+		sb.append("UserVO [");
+		sb.append("userId=").append(userId).append(", ");
+		sb.append("userName=").append(userName).append(", ");
+		sb.append("userPw=").append(userPw).append(", ");
+		sb.append("userTel=").append(userTel).append(", ");
+		sb.append("userEmail=").append(userEmail).append(", ");
+		sb.append("nickName=").append(nickName).append(", ");
+		sb.append("adminChk=").append(adminChk);
+		sb.append("]");
 		return sb.toString();
 	}
 

@@ -42,10 +42,10 @@ public class UserDaoJunit {
         debug("└──────────────────────────┘");
         dao = context.getBean("userDao", UserDao.class);
 
-        user01 = new UserVO("John Doe", "johndoe", "password123", "123-456-7890", 
+        user01 = new UserVO("johndoe", "John Doe", "password123", "123-456-7890", 
                             "johndoe@example.com", "Johnny", "Y");
-        user02 = new UserVO("John Doe", "johndoe2", "password123", "123-456-7890", 
-                            "johndoe@example.com", "Johnny", "Y");
+        user02 = new UserVO("johndoe2", "John Doe", "password123", "123-456-7891", 
+                            "johndoe2@example.com", "Johnny2", "Y");
 
         log.debug("user01: " + user01.toString());
         log.debug("user02: " + user02.toString());
